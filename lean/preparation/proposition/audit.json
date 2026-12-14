@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的指标域包含 n=0，实数除法在零分母处有定义。该单点在 atTop 下无影响。",
+      "clause": "en-index",
+      "conclusion": "两个指标域的任意尾部在正整数上相同，因此给出同一个收敛到零的断言。",
+      "definitions": "英文原句与冻结 Lean 对齐。两种语言的指标 n 对应 Tendsto 中的 lambda 自然数变量。公式下标给出 n 趋于正无穷。",
+      "dependencies": "对照依赖自然数次序的 atTop 及有限初段无关性，数学上可将任何尾部起点与 1 取最大值。",
+      "hypotheses": "指标只需最终为正。取自然数的任意尾部时，可以把起点增至 1 来满足题面。",
+      "nonvacuity": "正整数和自然数都无上界，每个尾部包含无穷多个指标，极限条件有实际约束。",
+      "quantifiers": "极限的指标在自然数的 atTop 滤子上运行，等价于对任意足够大的正整数作要求。",
+      "scope_and_credit": "本条解释 Erdős 式（10）中趋于无穷的整数指标在双语稿和 Lean 中的取法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "宿主顶点数是自然数。k≥1 时空宿主没有这两种图，k=1 时单顶点宿主已经足够。",
+      "clause": "en-ramsey-number",
+      "conclusion": "每种染色出现红色三角形或 k 顶点蓝色团的最小宿主顶点数，就是所用的 R(3,k)。",
+      "definitions": "英文原句与冻结 Lean 对齐。Lean 在自然数顶点数上取 sInf。任意染色由红边简单图 G 及其补图中的蓝边编码。",
+      "dependencies": "定义用 Mathlib 的有限顶点类型、完全图、补图和图包含。有限性按二色拉姆齐定理解释。",
+      "hypotheses": "K_N 的无序边各取红蓝之一，简单图在不同顶点上的邻接和补图邻接给出恰好两种选择。",
+      "nonvacuity": "有限拉姆齐定理给出合格的有限宿主，故求最小值的自然数集合非空，sInf 确为最小值。",
+      "quantifiers": "固定团大小 k，对每个候选顶点数 N 要求任意红蓝染色均得到二选一，再取所有合格 N 的最小值。",
+      "scope_and_credit": "此处是 1981 年原刊第 1 节多色定义的二色情形。交换红蓝两色给出 r(k,3)=R(3,k)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三角形需三个不同顶点，独立集需 k 个不同顶点。空图、完全图和小宿主仍按同一析取判断。",
+      "clause": "en-simple-graph",
+      "conclusion": "完全三点图被 G 包含，或者完全 k 点图被补图包含，正是题面要求的两个图论结论。",
+      "definitions": "英文原句与冻结 Lean 对齐。Fin n 是 Lean 中的宿主顶点类型。G 中完全三点图给出三角形，Gᶜ 中的 k 点完全图给出 G 的独立集。",
+      "dependencies": "使用有限顶点重标号及逐边在 G 与 Gᶜ 间的红蓝互换。完全图的包含保证所取顶点互异。",
+      "hypotheses": "G 可取任意 N 顶点简单图，顶点重新编号可放在 Fin N 上。Gᶜ 的边只涉及不同顶点。",
+      "nonvacuity": "每个 Fin N 上都有简单图。若 N≥k，无边图给出独立集的例子，而足够大的 N 使全称条件成立。",
+      "quantifiers": "每个 N 顶点简单图都须满足一个析取。三角形和独立集的具体顶点可随图而异。",
+      "scope_and_credit": "双语定义和冻结 Lean 均使用经典二色拉姆齐数的简单图表述，该等价解释服务于式（10）。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对所有 n≥1，平方根分母为正。自然数指标上的零项属于有限前缀，对 atTop 极限没有影响。",
+      "clause": "en-limit",
+      "conclusion": "wishpool_target_prop 是相邻差按平方根归一化后趋于零的闭合正向命题。其否定回答题面的否定方向。",
+      "definitions": "英文原句与冻结 Lean 对齐。分子先将 R(3,n+1) 和 R(3,n) 转为实数再相减。分母是 Real.sqrt (n : ℝ)，极限值为实数零。",
+      "dependencies": "命题源码使用 Mathlib 的实数平方根、实数运算和滤子拓扑。Kim 与 Erdős 的下界用于书面推导。",
+      "hypotheses": "目标无额外命题假设。三角形的一端固定为 3，另一端依次取 n+1 与 n，指标趋于正无穷。",
+      "nonvacuity": "尾部无限，分子引用有限且确定的两个拉姆齐数。书面反证显示极限要求与已知下界发生实质矛盾。",
+      "quantifiers": "Tendsto 表示每个零点邻域都包含序列从某一自然数起的全部项，等价于实数极限的 ε 和阈值量词。",
+      "scope_and_credit": "原刊式（10）的提出归功于 Paul Erdős。平方根尺度的否证只回答本式，式（9）及一次方尺度各有独立题意。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的指标域包含 n=0，实数除法在零分母处有定义。该单点在 atTop 下无影响。",
+      "clause": "zh-index",
+      "conclusion": "两个指标域的任意尾部在正整数上相同，因此给出同一个收敛到零的断言。",
+      "definitions": "中文原句与冻结 Lean 对齐。两种语言的指标 n 对应 Tendsto 中的 lambda 自然数变量。公式下标给出 n 趋于正无穷。",
+      "dependencies": "对照依赖自然数次序的 atTop 及有限初段无关性，数学上可将任何尾部起点与 1 取最大值。",
+      "hypotheses": "指标只需最终为正。取自然数的任意尾部时，可以把起点增至 1 来满足题面。",
+      "nonvacuity": "正整数和自然数都无上界，每个尾部包含无穷多个指标，极限条件有实际约束。",
+      "quantifiers": "极限的指标在自然数的 atTop 滤子上运行，等价于对任意足够大的正整数作要求。",
+      "scope_and_credit": "本条解释 Erdős 式（10）中趋于无穷的整数指标在双语稿和 Lean 中的取法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "宿主顶点数是自然数。k≥1 时空宿主没有这两种图，k=1 时单顶点宿主已经足够。",
+      "clause": "zh-ramsey-number",
+      "conclusion": "每种染色出现红色三角形或 k 顶点蓝色团的最小宿主顶点数，就是所用的 R(3,k)。",
+      "definitions": "中文原句与冻结 Lean 对齐。Lean 在自然数顶点数上取 sInf。任意染色由红边简单图 G 及其补图中的蓝边编码。",
+      "dependencies": "定义用 Mathlib 的有限顶点类型、完全图、补图和图包含。有限性按二色拉姆齐定理解释。",
+      "hypotheses": "K_N 的无序边各取红蓝之一，简单图在不同顶点上的邻接和补图邻接给出恰好两种选择。",
+      "nonvacuity": "有限拉姆齐定理给出合格的有限宿主，故求最小值的自然数集合非空，sInf 确为最小值。",
+      "quantifiers": "固定团大小 k，对每个候选顶点数 N 要求任意红蓝染色均得到二选一，再取所有合格 N 的最小值。",
+      "scope_and_credit": "此处是 1981 年原刊第 1 节多色定义的二色情形。交换红蓝两色给出 r(k,3)=R(3,k)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三角形需三个不同顶点，独立集需 k 个不同顶点。空图、完全图和小宿主仍按同一析取判断。",
+      "clause": "zh-simple-graph",
+      "conclusion": "完全三点图被 G 包含，或者完全 k 点图被补图包含，正是题面要求的两个图论结论。",
+      "definitions": "中文原句与冻结 Lean 对齐。Fin n 是 Lean 中的宿主顶点类型。G 中完全三点图给出三角形，Gᶜ 中的 k 点完全图给出 G 的独立集。",
+      "dependencies": "使用有限顶点重标号及逐边在 G 与 Gᶜ 间的红蓝互换。完全图的包含保证所取顶点互异。",
+      "hypotheses": "G 可取任意 N 顶点简单图，顶点重新编号可放在 Fin N 上。Gᶜ 的边只涉及不同顶点。",
+      "nonvacuity": "每个 Fin N 上都有简单图。若 N≥k，无边图给出独立集的例子，而足够大的 N 使全称条件成立。",
+      "quantifiers": "每个 N 顶点简单图都须满足一个析取。三角形和独立集的具体顶点可随图而异。",
+      "scope_and_credit": "双语定义和冻结 Lean 均使用经典二色拉姆齐数的简单图表述，该等价解释服务于式（10）。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对所有 n≥1，平方根分母为正。自然数指标上的零项属于有限前缀，对 atTop 极限没有影响。",
+      "clause": "zh-limit",
+      "conclusion": "wishpool_target_prop 是相邻差按平方根归一化后趋于零的闭合正向命题。其否定回答题面的否定方向。",
+      "definitions": "中文原句与冻结 Lean 对齐。分子先将 R(3,n+1) 和 R(3,n) 转为实数再相减。分母是 Real.sqrt (n : ℝ)，极限值为实数零。",
+      "dependencies": "命题源码使用 Mathlib 的实数平方根、实数运算和滤子拓扑。Kim 与 Erdős 的下界用于书面推导。",
+      "hypotheses": "目标无额外命题假设。三角形的一端固定为 3，另一端依次取 n+1 与 n，指标趋于正无穷。",
+      "nonvacuity": "尾部无限，分子引用有限且确定的两个拉姆齐数。书面反证显示极限要求与已知下界发生实质矛盾。",
+      "quantifiers": "Tendsto 表示每个零点邻域都包含序列从某一自然数起的全部项，等价于实数极限的 ε 和阈值量词。",
+      "scope_and_credit": "原刊式（10）的提出归功于 Paul Erdős。平方根尺度的否证只回答本式，式（9）及一次方尺度各有独立题意。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc18a531d944463ec3bf6dcb090f2043335cfc4e8b33863b5b75243c7de5d3ba",
+  "repository": "lean4human/L4H-20261214-160248-1404-SquareRootScaleOfConsecutiveTriangleRamseyDifferences",
+  "reviewer_operation": "site-review-VmS6dw1XfmL6fytHo-77IBl6MExyHiUazrCHSLPnLSA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 1 节给出拉姆齐数定义，印本第 11 页的 Probably 和式（10）完整指定对象、相邻差、平方根分母和零极限。对调两种颜色得到稿件的记号。双语逐句对照及 Lean 的尾滤子解释保留完整命题。原刊式（5）的已知下界配合求和直接推出该命题的否定，Kim 的加强下界亦足够。原文式（9）与目录的一次方尺度问题分别保有其原有意义。",
+  "source_digest": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310",
+  "target_id": "proposition"
+}

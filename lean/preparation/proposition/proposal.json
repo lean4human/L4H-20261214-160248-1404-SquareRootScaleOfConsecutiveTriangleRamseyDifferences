@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ run through the positive integers.",
+      "id": "en-index",
+      "lean_fragment": "    (fun n : ℕ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two-colour Ramsey number $R(3,n)$ is the least integer $N$ such that every red–blue edge colouring of the complete graph $K_N$ contains a red triangle or a blue clique on $n$ vertices.",
+      "id": "en-ramsey-number",
+      "lean_fragment": "noncomputable def E544RamseyNumber (k : ℕ) : ℕ :=\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n    (SimpleGraph.completeGraph (Fin 3)).IsContained G ∨\n      (SimpleGraph.completeGraph (Fin k)).IsContained Gᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, every simple graph on $N$ vertices contains a triangle or an independent set of size $n$.",
+      "id": "en-simple-graph",
+      "lean_fragment": "∀ G : SimpleGraph (Fin n),\n    (SimpleGraph.completeGraph (Fin 3)).IsContained G ∨\n      (SimpleGraph.completeGraph (Fin k)).IsContained Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following limit hold?\n\n$$\\lim_{n\\to\\infty}\\frac{R(3,n+1)-R(3,n)}{\\sqrt n}=0.$$",
+      "id": "en-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ =>\n      ((E544RamseyNumber (n + 1) : ℝ) - (E544RamseyNumber n : ℝ)) /\n        Real.sqrt (n : ℝ))\n    Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $n$ 取正整数。",
+      "id": "zh-index",
+      "lean_fragment": "    (fun n : ℕ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "二色拉姆齐数 $R(3,n)$ 是满足下述条件的最小整数 $N$。对完全图 $K_N$ 的边作任意红蓝二染色，总存在红色三角形或含 $n$ 个顶点的蓝色团。",
+      "id": "zh-ramsey-number",
+      "lean_fragment": "noncomputable def E544RamseyNumber (k : ℕ) : ℕ :=\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n    (SimpleGraph.completeGraph (Fin 3)).IsContained G ∨\n      (SimpleGraph.completeGraph (Fin k)).IsContained Gᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，任意有 $N$ 个顶点的简单图都含有三角形或大小为 $n$ 的独立集。",
+      "id": "zh-simple-graph",
+      "lean_fragment": "∀ G : SimpleGraph (Fin n),\n    (SimpleGraph.completeGraph (Fin 3)).IsContained G ∨\n      (SimpleGraph.completeGraph (Fin k)).IsContained Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下列极限是否成立？\n\n$$\\lim_{n\\to\\infty}\\frac{R(3,n+1)-R(3,n)}{\\sqrt n}=0.$$",
+      "id": "zh-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ =>\n      ((E544RamseyNumber (n + 1) : ℝ) - (E544RamseyNumber n : ℝ)) /\n        Real.sqrt (n : ℝ))\n    Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f9a17405b0799b7975c1da535eead0c3dd568293",
+  "reading": {
+    "en": {
+      "contribution": "The topic preserves exactly the positive proposition stated in equation (10) in a closed Lean declaration so a disproof can address that precise claim.",
+      "credit": "Paul Erdős posed equation (10) in the 1981 publication. His 1961 lower bound already implies a contradiction after summation. Jeong Han Kim’s 1995 stronger bound gives the same contradiction. The pinned Lean4Human manuscript records the written inference.",
+      "motivation": "Erdős’s equation (10) asks how small the consecutive increments of the triangle Ramsey number can be on the square-root scale.",
+      "statement": "Does the following limit hold?\n\n$$\\lim_{n\\to\\infty}\\frac{R(3,n+1)-R(3,n)}{\\sqrt n}=0.$$",
+      "title": "Erdős’s square-root-scale conjecture for consecutive triangle Ramsey number differences"
+    },
+    "zh": {
+      "contribution": "在闭合的 Lean 声明中保留式（10）的正向命题，使对该猜想的否证能够精确对应原文。",
+      "credit": "Paul Erdős 在 1981 年原刊提出式（10）。Erdős 1961 年的下界与 Jeong Han Kim 1995 年更强的下界均可经望远镜求和否证该式。固定版 Lean4Human 稿件记载书面推导。",
+      "motivation": "原刊式（10）用平方根归一化相邻三角形拉姆齐数之差，问这些差在该尺度上是否趋于零。",
+      "statement": "下列极限是否成立？\n\n$$\\lim_{n\\to\\infty}\\frac{R(3,n+1)-R(3,n)}{\\sqrt n}=0.$$",
+      "title": "埃尔德什关于相邻三角形拉姆齐数之差的平方根尺度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-160248-1404-SquareRootScaleOfConsecutiveTriangleRamseyDifferences",
+  "review_scope": {
+    "boundary_cases": "n=0 属于 Lean 的有限首项。两边在 n≥1 的尾部比较，分母均为正。有限前缀不改变极限。",
+    "correspondence": {
+      "conclusion": "保留实数相邻差除以 √n 趋零的正向命题。其整体否定构成对原问的完整否证。",
+      "correspondence": "双语稿等价改写参数次序。目标以自然数尾滤子、实数差及 Real.sqrt 保留原式所有组成部分。",
+      "definitions": "同节按完全图边染色定义 r。两色互换允许改写为 R(3,n)，补图将蓝团表达为红图独立集。",
+      "hypotheses": "n 为趋于正无穷的正整数，固定第一团大小为 3。原式未引入额外条件或自由参数。",
+      "reviewer": "site-review-VmS6dw1XfmL6fytHo-77IBl6MExyHiUazrCHSLPnLSA",
+      "scope": "只审核式（10）。印本同页式（9）、式（9′）和目录中除以 n 的次线性问题各有独立结论。",
+      "source_statement": "1981 年原刊第 1 节印本第 11 页，PDF 第 3 页。紧接 Probably 的式（10）写作 (r(n+1,3)−r(n,3))/n^(1/2)→0。"
+    },
+    "dependencies": "目标显式导入 Mathlib。书面否证独立使用望远镜求和与原刊式（5）或 Kim 的下界。正式目标准入及否证 CI 待验。",
+    "domains": "指标与宿主顶点数为自然数，正整数尾部对应原文。图为有限顶点简单图，归一化与收敛发生在实数中。",
+    "nonvacuity": "拉姆齐定理保证定义中的合格顶点数集合非空，且正整数尾部无界。实质要求是整个尾部的相邻差控制。",
+    "preparer": "site-publication-f9a17405b0799b7975c1da535eead0c3dd568293",
+    "reviewer": "site-review-VmS6dw1XfmL6fytHo-77IBl6MExyHiUazrCHSLPnLSA",
+    "source_sha256": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310",
+    "target_digest": "6636f8f1c78790b0058330c9511e7400e0cfe03960f2334c850604a6e88b3de6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 1, printed page 11, equation (10), introduced by the word “Probably” (PDF page 3).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed equation (10) in the 1981 paper. Jeong Han Kim proved a lower bound of quadratic order divided by a logarithm in 1995. If the conjectured limit were zero, telescoping would give an upper bound of order n to the three-halves power. Kim’s lower bound grows faster, so the conjecture is false. Erdős’s earlier lower bound, recalled in equation (5) of the 1981 paper, already gives the same contradiction.",
+    "revision": "f9a17405b0799b7975c1da535eead0c3dd568293",
+    "sha256": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310"
+  },
+  "source_digest": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310",
+  "sources": {
+    "README.md": {
+      "sha256": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least host order forcing a triangle or an independent set of size k. -/\nnoncomputable def E544RamseyNumber (k : ℕ) : ℕ :=\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n    (SimpleGraph.completeGraph (Fin 3)).IsContained G ∨\n      (SimpleGraph.completeGraph (Fin k)).IsContained Gᶜ}\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ =>\n      ((E544RamseyNumber (n + 1) : ℝ) - (E544RamseyNumber n : ℝ)) /\n        Real.sqrt (n : ℝ))\n    Filter.atTop (nhds (0 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "6636f8f1c78790b0058330c9511e7400e0cfe03960f2334c850604a6e88b3de6"
+  },
+  "target_id": "proposition"
+}
