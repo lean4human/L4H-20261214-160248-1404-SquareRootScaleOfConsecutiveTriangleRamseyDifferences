@@ -20,9 +20,11 @@ Authors: Paul Erdős
 
 Location: Section 1, printed page 11, equation (10), introduced by the word “Probably” (PDF page 3).
 
+Registration kind: `written-result`
+
 Paul Erdős posed equation (10) in the 1981 paper. Jeong Han Kim proved a lower bound of quadratic order divided by a logarithm in 1995. If the conjectured limit were zero, telescoping would give an upper bound of order n to the three-halves power. Kim’s lower bound grows faster, so the conjecture is false. Erdős’s earlier lower bound, recalled in equation (5) of the 1981 paper, already gives the same contradiction.
 
-Previous manuscript commit: `bde4259b4c50f4a6016b02d059a58b058a6fd19f`
+Previous manuscript commit: `34f1c1290e8f42e070fe304b6de8bd19ea5d9439`
 
 ## 中文题名
 
