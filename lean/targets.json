@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-160248-1404-SquareRootScaleOfConsecutiveTriangleRamseyDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6636f8f1c78790b0058330c9511e7400e0cfe03960f2334c850604a6e88b3de6",
+      "source": {
+        "revision": "bde4259b4c50f4a6016b02d059a58b058a6fd19f",
+        "path": "README.md",
+        "sha256": "09b8dcc0ce49d57fc41d1c2e9b53d5b4dc924563e75e8535402a4f5fa6e03cf3",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 1, printed page 11, equation (10), introduced by the word “Probably” (PDF page 3).",
+        "prior_credit": "Paul Erdős posed equation (10) in the 1981 paper. Jeong Han Kim proved a lower bound of quadratic order divided by a logarithm in 1995. If the conjectured limit were zero, telescoping would give an upper bound of order n to the three-halves power. Kim’s lower bound grows faster, so the conjecture is false. Erdős’s earlier lower bound, recalled in equation (5) of the 1981 paper, already gives the same contradiction."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the following limit hold?\n\n$$\\lim_{n\\to\\infty}\\frac{R(3,n+1)-R(3,n)}{\\sqrt n}=0.$$",
+          "title": "Erdős’s square-root-scale conjecture for consecutive triangle Ramsey number differences",
+          "value": "This target preserves the square-root normalization in equation (10) and makes the historical conjecture available for a formally verified refutation."
+        },
+        "zh": {
+          "statement": "下列极限是否成立？\n\n$$\\lim_{n\\to\\infty}\\frac{R(3,n+1)-R(3,n)}{\\sqrt n}=0.$$",
+          "title": "埃尔德什关于相邻三角形拉姆齐数之差的平方根尺度猜想",
+          "value": "固定式（10）的平方根归一化尺度，使这条历史猜想的否证可接受形式化核验。"
+        }
+      }
+    }
+  }
 }
