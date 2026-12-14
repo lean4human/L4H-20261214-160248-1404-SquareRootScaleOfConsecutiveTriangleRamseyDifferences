@@ -11,13 +11,13 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "state": "preparing",
       "target_digest": "6636f8f1c78790b0058330c9511e7400e0cfe03960f2334c850604a6e88b3de6",
       "source": {
-        "revision": "34f1c1290e8f42e070fe304b6de8bd19ea5d9439",
+        "revision": "f9a17405b0799b7975c1da535eead0c3dd568293",
         "path": "README.md",
-        "sha256": "3c119e3a7b9fde9626c14ef20d5115f78c1316386500044793af44ccb48ec908",
+        "sha256": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310",
         "authors": [
           "Paul Erdős"
         ],
