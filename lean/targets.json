@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6636f8f1c78790b0058330c9511e7400e0cfe03960f2334c850604a6e88b3de6",
-      "source": {
-        "revision": "f9a17405b0799b7975c1da535eead0c3dd568293",
-        "path": "README.md",
-        "sha256": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 1, printed page 11, equation (10), introduced by the word “Probably” (PDF page 3).",
-        "prior_credit": "Paul Erdős posed equation (10) in the 1981 paper. Jeong Han Kim proved a lower bound of quadratic order divided by a logarithm in 1995. If the conjectured limit were zero, telescoping would give an upper bound of order n to the three-halves power. Kim’s lower bound grows faster, so the conjecture is false. Erdős’s earlier lower bound, recalled in equation (5) of the 1981 paper, already gives the same contradiction."
-      },
       "reading": {
         "en": {
           "statement": "Does the following limit hold?\n\n$$\\lim_{n\\to\\infty}\\frac{R(3,n+1)-R(3,n)}{\\sqrt n}=0.$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于相邻三角形拉姆齐数之差的平方根尺度猜想",
           "value": "固定式（10）的平方根归一化尺度，使这条历史猜想的否证可接受形式化核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 属于 Lean 的有限首项。两边在 n≥1 的尾部比较，分母均为正。有限前缀不改变极限。",
+        "correspondence": {
+          "conclusion": "保留实数相邻差除以 √n 趋零的正向命题。其整体否定构成对原问的完整否证。",
+          "correspondence": "双语稿等价改写参数次序。目标以自然数尾滤子、实数差及 Real.sqrt 保留原式所有组成部分。",
+          "definitions": "同节按完全图边染色定义 r。两色互换允许改写为 R(3,n)，补图将蓝团表达为红图独立集。",
+          "hypotheses": "n 为趋于正无穷的正整数，固定第一团大小为 3。原式未引入额外条件或自由参数。",
+          "reviewer": "site-review-VmS6dw1XfmL6fytHo-77IBl6MExyHiUazrCHSLPnLSA",
+          "scope": "只审核式（10）。印本同页式（9）、式（9′）和目录中除以 n 的次线性问题各有独立结论。",
+          "source_statement": "1981 年原刊第 1 节印本第 11 页，PDF 第 3 页。紧接 Probably 的式（10）写作 (r(n+1,3)−r(n,3))/n^(1/2)→0。"
+        },
+        "dependencies": "目标显式导入 Mathlib。书面否证独立使用望远镜求和与原刊式（5）或 Kim 的下界。正式目标准入及否证 CI 待验。",
+        "domains": "指标与宿主顶点数为自然数，正整数尾部对应原文。图为有限顶点简单图，归一化与收敛发生在实数中。",
+        "evidence": {
+          "audit_sha256": "a67040ff61d7db09fa5a88aacd6a5b6aec482217a06c84e30e85caa4491e7bb2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc18a531d944463ec3bf6dcb090f2043335cfc4e8b33863b5b75243c7de5d3ba"
+        },
+        "nonvacuity": "拉姆齐定理保证定义中的合格顶点数集合非空，且正整数尾部无界。实质要求是整个尾部的相邻差控制。",
+        "preparer": "site-publication-f9a17405b0799b7975c1da535eead0c3dd568293",
+        "reviewer": "site-review-VmS6dw1XfmL6fytHo-77IBl6MExyHiUazrCHSLPnLSA",
+        "source_sha256": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310",
+        "target_digest": "6636f8f1c78790b0058330c9511e7400e0cfe03960f2334c850604a6e88b3de6"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 1, printed page 11, equation (10), introduced by the word “Probably” (PDF page 3).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed equation (10) in the 1981 paper. Jeong Han Kim proved a lower bound of quadratic order divided by a logarithm in 1995. If the conjectured limit were zero, telescoping would give an upper bound of order n to the three-halves power. Kim’s lower bound grows faster, so the conjecture is false. Erdős’s earlier lower bound, recalled in equation (5) of the 1981 paper, already gives the same contradiction.",
+        "revision": "f9a17405b0799b7975c1da535eead0c3dd568293",
+        "sha256": "fd33f762a111475c6b42b7d85379124d40dafdcada24927a6bebeef9b9641310"
+      },
+      "state": "ready",
+      "target_digest": "6636f8f1c78790b0058330c9511e7400e0cfe03960f2334c850604a6e88b3de6"
     }
   }
 }
